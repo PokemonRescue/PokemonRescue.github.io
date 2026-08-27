@@ -6,7 +6,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pokémon Rescue</title>
   <style>
+    @import url(https://fonts.bunny.net/css?family=anton:400|josefin-sans:400|roboto:400);
+
     :root {
+      --page-width: 960px;
+      --column-content-width: 480px;
+
+      @media screen and (min-width: 1440px) {
+        --page-width: 1440px;
+        --column-content-width: 600px;
+      }
+
+      --fallback-fonts: system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      'Open Sans',
+      'Helvetica Neue',
+      sans-serif;
+
+      --header-font: 'Neue Kabel',
+      'Josefin Sans',
+      var(--fallback-fonts);
+
+      --body-font: 'Roboto',
+      var(--fallback-fonts);
+
+      --accent-font: 'Impact',
+      'Anton',
+      var(--fallback-fonts);
+
       /* Brand Colors */
       --color-rescue-red: #E70012;
       --color-rescue-blue: #14508C;
@@ -16,11 +49,19 @@
 
       /* Neutrals */
       --color-white: #fff;
-      --color-black: #333;
+      --color-black: #121214;
+      --off-white: #eee;
+      --off-black: #112125;
+      --mid-light-grey: var(--color-rescue-gray);
+      --mid-dark-grey: #616161;
 
       @media screen and (prefers-contrast: more) {
         --color-white: #FFFFFF;
         --color-black: #000000;
+        --off-white: #FFFFFF;
+        --off-black: #000000;
+        --mid-light-grey: #FFFFFF;
+        --mid-dark-grey: #000000;
       }
 
       /* Gradient Stops */
@@ -33,6 +74,9 @@
 
       --neutral-fg: var(--color-black);
       --neutral-bg: var(--color-white);
+      --neutral-off-fg: var(--off-black);
+      --neutral-off-bg: var(--off-white);
+      --mid-fg: var(--mid-dark-grey);
 
 
       /*explicitly defining theme button colors in case we switch dark or light theme colors for buttons at any point*/
@@ -47,6 +91,9 @@
 
         --neutral-fg: var(--color-white);
         --neutral-bg: var(--color-black);
+        --neutral-off-fg: var(--off-white);
+        --neutral-off-bg: var(--off-black);
+        --mid-fg: var(--mid-light-grey);
 
 
         /*explicitly defining theme button colors in case we switch dark or light theme colors for buttons at any point*/
@@ -68,46 +115,86 @@
     }
 
     body {
-      font-family: 'Neue Kabel', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      font-family: var(--body-font);
+
       font-size: 16px;
-      background: var(--neutral-bg);
+      background: var(--neutral-off-bg) url(assets/grid.png);
       color: var(--neutral-fg);
-      display: grid;
-      grid-template-areas:
-        "topbar topbar topbar topbar topbar topbar"
-        "banner banner banner banner banner banner"
-        ". . biglogo biglogo . ."
-        ". . blurb blurb . ."
-        "separator separator separator separator separator separator"
-        "whatis-image whatis-image whatis-image whatis whatis whatis"
-        "beyond beyond beyond beyond-image beyond-image beyond-image"
-        "success-image success-image success-image success success success"
-        "footer footer footer footer footer footer"
-      ;
 
-      @media screen and (max-width: 1000px) {
-        grid-template-areas:
-          "topbar"
-          "banner"
-          "biglogo"
-          "blurb"
-          "separator"
-          "whatis-image"
-          "whatis"
-          "beyond-image"
-          "beyond"
-          "success-image"
-          "success"
-          "footer"
-      }
+      display: flex;
+      flex-direction: column;
 
-      gap: 2em;
-      max-width: 80%;
+      width: 100%;
       justify-self: center;
       margin: 0 auto;
 
-      nav {
-        grid-area: topbar;
+      .content-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2em;
+        padding: 2em;
+
+        .grid-image {
+          width: 100%;
+        }
+
+        @media screen and (min-width: 960px) {
+          padding: 2em calc((100% - var(--page-width)) / 2);
+
+          .grid-image {
+            width: var(--column-content-width);
+          }
+
+          .grid-text {
+            width: var(--column-content-width);
+          }
+
+          flex-direction: row;
+        }
+
+        &:nth-of-type(even) {
+          background: var(--neutral-bg);
+        }
+
+
+      }
+
+      .beyond {
+        @media screen and (min-width: 960px) {
+          flex-direction: row-reverse;
+        }
+      }
+
+      .hero {
+        padding: 2em;
+
+        @media screen and (min-width: 960px) {
+
+          padding: 2em calc(((100% - 700px) / 2));
+        }
+
+        background: linear-gradient(to bottom, transparent, var(--neutral-bg));
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        .buttons {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+
+          @media screen and (min-width: 960px) {
+            flex-direction: row;
+          }
+
+          gap: 1em;
+          margin: 1em;
+        }
       }
 
       a {
@@ -116,14 +203,8 @@
       }
 
       .biglogo {
-        grid-area: biglogo;
-        /* max-width: 50vw; */
         width: 300px;
         justify-self: center;
-
-        /* @media screen and (max-width: 1000px) {
-          max-width: 80vw;
-        } */
       }
 
       .blurb {
@@ -146,38 +227,23 @@
         }
       }
 
-      hr {
+      .separator {
+        font-size: 2rem;
+        text-align: center;
         grid-area: separator;
+        color: var(--mid-fg);
+      }
+
+      h1 {
+        font-family: var(--header-font);
       }
 
       h2 {
+        font-family: var(--header-font);
         margin: 0;
       }
 
-      p {
-        font-family: Roboto, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-
-      }
-
-      .whatis {
-        grid-area: whatis;
-      }
-
-      .whatis-image {
-        grid-area: whatis-image;
-      }
-
-      .beyond {
-        grid-area: beyond;
-      }
-
-      .beyond-image {
-        grid-area: beyond-image;
-      }
-
       .success {
-        grid-area: success;
-
         ul {
           list-style: none;
           padding: 0;
@@ -188,25 +254,54 @@
         }
       }
 
-      .success-image {
-        grid-area: success-image;
-      }
+      footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 4em 2em;
+        gap: 1em;
+        text-align: center;
 
-      .banner {
-        grid-area: banner;
+        .footer-logo {
+          max-width: 340px;
+          filter: drop-shadow(0px 0px 5px rgb(0 0 0 / 0.4));
 
-        img {
-          max-width: 80vw;
+        }
+
+        .rex-text {
+          font-family: var(--accent-font);
+          font-size: 24px;
+        }
+
+        .socials {
+          display: flex;
+          flex-direction: row;
+          margin-top: -2em;
+          gap: 1em;
+
+          img {
+            width: 32px;
+          }
+        }
+
+        .disclaimer {
+          font-size: 14px;
+          color: var(--mid-fg);
         }
       }
 
+      .banner {
+        align-self: center;
+        background-color: transparent;
 
+        img {
+          max-width: 100%;
+        }
+      }
 
       .btn {
-        /* padding: 1em;
-        border-radius: 2em;
-        border-width: 1px; */
-
+        font-family: var(--header-font);
         text-decoration: none;
         display: flex;
         padding: 1em 1.75em;
@@ -253,8 +348,8 @@
           color: var(--neutral-fg);
 
 
-          &::after {
-            content: ">"
+          span::after {
+            content: " ›"
           }
         }
       }
@@ -262,83 +357,78 @@
       a:has(.btn) {
         text-decoration: none;
       }
-
-
-
-      .grid-image {
-        max-width: 40vw;
-
-        @media screen and (max-width: 1000px) {
-          max-width: 80vw;
-        }
-      }
-
-      footer {
-        grid-area: footer;
-      }
     }
   </style>
 </head>
 
 <body>
-  <nav><!--TODO: add content to nav--></nav>
-  <img src="assets/logos/PokemonRescue_BringThemHome.png" alt="Pokémon Rescue - Bring Them HOME" class="biglogo">
-  <section class="blurb">
-    <h1>Save Your Pokémon Before Bank Shuts Down</h1>
-    <p>Pokémon Bank closes on February 25th, 2027. After that, there may be no way to bring Pokémon from Generation 3-7 or Generation 1-2 Virtual Console into Pokémon HOME. <a href="https://x.com/RexProfessor/status/2087934278222925985">Please see this Tweet for more info, or continue reading below.</a></p>
+  <section class="hero">
+    <nav><!--TODO: add content to nav--></nav>
+    <img src="assets/logos/PokemonRescue_BringThemHome.png" alt="Pokémon Rescue - Bring Them HOME" class="biglogo">
+    <section class="blurb">
+      <h1>Save Your Pokémon Before Bank Shuts Down</h1>
+      <p>Pokémon Bank closes on February 25th, 2027. After that, there may be no way to bring Pokémon from Generation 3-7 or Generation 1-2 Virtual Console into Pokémon HOME.</p>
+      <p><a href="https://x.com/RexProfessor/status/2087934278222925985">Please see this Tweet for more info, or continue reading below.</a></p>
+    </section>
     <div class="buttons">
       <a href="https://t.co/ABE1nf4pBh"><button class="btn primary">Rescue My Pokémon</button></a>
       <a href="https://t.co/52jM25psdK"><button class="btn secondary">Help Rescue Pokémon</button></a>
     </div>
+    <!--TODO: Update links to direct links instead of t.co. I don't currently have them since it redirects me automatically.-->
+    <!--TODO: Add light/dark manual toggle in bottom right of hero-->
+    <div class="separator">↓</div>
+  </section><!--*/hero-->
+
+  <section class="whatis content-section">
+    <img src="assets/index/Rescue-Cases.png" alt="Two boxes full of hardware and software relating to the Pokémon Rescue project." class="whatis-image grid-image">
+    <div class="whatis-text grid-text">
+      <h2>What is Pokémon Rescue?</h2>
+      <p>Pokémon Rescue is a fan project run by brothers Professor Rex & Professor Tops that helps trainers bring Pokémon they had captured in older generations of Pokémon games up to the modern-day.</p>
+      <p>Pokémon from as far back as Pokémon Ruby & Sapphire actually have an official pathway to be brought all the way up to the Nintendo Switch and even be used in the recently released Pokémon Champions.</p>
+      <p>Our goal is to help players “rescue” Pokémon they’ve created special memories with from the older games to the newer ones, <a href="https://x.com/RexProfessor/status/2011571963534389597?s=20">so we have amassed everything that could ever be needed</a> to rescue any Pokémon from any game that has a pathway to Pokémon HOME.</p>
+      <p>Our team then offers trainers help through each step of the transfer process right up to the final jump to Pokémon HOME where the Pokémon can move between switch titles & even be transferred into the mobile version of “Pokémon Champions”</p>
+    </div>
+  </section><!--*/whatis-->
+
+  <section class="beyond content-section">
+    <img src="assets/index/Wishmaker-Jirachi.png" alt="A screenshot of the Pokémon Colosseum Bonus Disc displaying the Pokémon Jirachi." class="beyond-image grid-image">
+    <div class="beyond-text grid-text">
+      <h2>Beyond the Rescue</h2>
+      <p>The other goal of the Pokémon Rescue Project is to bring players access to old event Pokémon they may have missed out on such as the Wishmaker Jirachi, or Poketopia Magmortar! We have collected everything that could ever be needed to track down nearly every repeatable Pokémon.</p>
+      <p>A list of everything we have collected can be found here:</p>
+      <p>
+        <a href="https://docs.google.com/spreadsheets/d/1qqjJ_psXTvsupA_lPUEYr2zxqp4ou2cIC9ypG9T0HDg/edit?usp=sharing">
+          <button class="btn primary">Everything We Have to Catch Em’ All</button>
+        </a>
+      </p>
+    </div>
+  </section><!--*/beyond-->
+
+  <section class="success content-section">
+    <img src="assets/index/Success-Story.png" alt="A Pokémon Fan holding up a Gameboy Advance system displaying the Pokémon Celebi." class="success-image grid-image">
+    <div class="success-text grid-text">
+      <h2>Success Stories:</h2>
+      <p>Thus far the Pokémon Rescue Project has travelled to California, Wisconsin, Toronto, and London England but we are looking to seek out many more opportunities to help Pokémon fans bring their cherished Pokémon up to the modern era!</p>
+      <ul>
+        <li><a href="https://professorrex.github.io/Rescue/001_01.png"><button class="btn tertiary"><span>Pokémon Rescue’s First Rescue</span></button></a></li>
+        <li><a href="https://www.instagram.com/reel/DaMO90XtwzB/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="><button class="btn tertiary"><span>Rescuing Childhood Pokémon of LaineyDragonair's Father</span></button></a></li>
+        <li><a href="https://www.gamesradar.com/games/pokemon/every-pokemon-has-a-history-the-real-life-pokemon-rescue-team-determined-to-save-fans-old-mons-isnt-just-dedicated-to-game-preservation-but-saving-memories/"><button class="btn tertiary"><span>Rescuing Pokémon at EUIC 2026</span></button></a></li>
+        <li><a href="https://x.com/Goosaphone/status/1957174117926383926?s=20"><button class="btn tertiary"><span>Rescuing Goosaphone's Original Toys ‘R’ Us Mew</span></button></a></li>
+      </ul>
+    </div>
   </section>
-  <!--TODO: Update links to direct links instead of t.co. I don't currently have them since it redirects me automatically.-->
-
-  <hr />
-  <img src="assets/index/Rescue-Cases.png" alt="Two boxes full of hardware and software relating to the Pokémon Rescue project." class="whatis-image grid-image">
-  <section class="whatis">
-    <!--TODO: Reduce/condense copy in this section-->
-    <h2>What is Pokémon Rescue?</h2>
-    <p>Pokémon Rescue is a fan project run by brothers Professor Rex & Professor Tops that helps trainers bring Pokémon they had captured in older generations of Pokémon games up to the modern-day.</p>
-    <p>Pokémon from as far back as Pokémon Ruby & Sapphire actually have an official pathway to be brought all the way up to the Nintendo Switch and even be used in the recently released Pokémon Champions.<br />
-      So our goal is to help players “rescue” Pokémon they’ve created special memories with from the older games to the newer ones.</p>
-    <p>The biggest hurdle that stops many players from being able to do this themselves is the whole load of hardware that is required to make the move.<br />
-      If someone wanted to transfer a Pokemon from their childhood copy of Emerald they would need, at a minimum, an Nintendo DS or DS Lite, a copy of Pokémon Diamond, Pearl, Platinum, Heartgold or Soulsilver, a Nintendo 3DS with Pokémon Bank, and PokéTransporter installed (both of which are no longer available on new systems through the e-shop), a copy of Pokémon Black, White, Black 2, or White 2, and a device to access Pokémon HOME.<br />
-      In the current market (July 2026) that would cost most players over $500 in systems & game cartridges alone.</p>
-    <p><a href="https://x.com/RexProfessor/status/2011571963534389597?s=20">So we have amassed everything that could ever be needed to rescue any Pokémon from any game that has a pathway to Pokémon HOME.
-      </a><br />
-      Our team then offers trainers help through each step of the transfer process right up to the final jump to Pokémon HOME where the Pokémon can move between switch titles & even be transferred into the mobile version of “Pokémon Champions”</p>
-  </section>
-  <!--TODO: Replace Jirachi image if desired - this one was just grabbed from Google Images-->
-  <img src="assets/index/Wishmaker-Jirachi.png" alt="A screenshot of the Pokémon Colosseum Bonus Disc displaying the Pokémon Jirachi." class="beyond-image grid-image">
-  <section class="beyond">
-    <h2>Beyond the Rescue</h2>
-    <p>The other goal of the Pokémon Rescue Project is to bring players access to old event Pokémon they may have missed out on such as the Wishmaker Jirachi, or Poketopia Magmortar!
-      We have collected everything that could ever be needed to track down nearly every repeatable Pokémon.
-      A list of everything we have collected can be found here:
-      <br />
-      <br />
-
-
-      <a href="https://docs.google.com/spreadsheets/d/1qqjJ_psXTvsupA_lPUEYr2zxqp4ou2cIC9ypG9T0HDg/edit?usp=sharing">
-        <button class="btn primary">Everything We Have to Catch Em’ All</button>
-      </a>
-
-    </p>
-
-  </section>
-  <img src="assets/index/Success-Story.png" alt="A Pokémon Fan holding up a Gameboy Advance system displaying the Pokémon Celebi." class="success-image grid-image">
-  <section class="success">
-    <h2>Success Stories:</h2>
-    <p>Thus far the Pokémon Rescue Project has travelled to California, Wisconsin, Toronto, and London England but we are looking to seek out many more opportunities to help Pokémon fans bring their cherished Pokémon up to the modern era!</p>
-    <ul>
-      <li><a href="https://professorrex.github.io/Rescue/001_01.png"><button class="btn tertiary">Pokémon Rescue’s First Rescue</button></a></li>
-      <li><a href="https://www.instagram.com/reel/DaMO90XtwzB/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="><button class="btn tertiary">Rescuing Childhood Pokémon of LaineyDragonair's Father</button></a></li>
-      <li><a href="https://www.gamesradar.com/games/pokemon/every-pokemon-has-a-history-the-real-life-pokemon-rescue-team-determined-to-save-fans-old-mons-isnt-just-dedicated-to-game-preservation-but-saving-memories/"><button class="btn tertiary">Rescuing Pokémon at EUIC 2026</button></a></li>
-      <li><a href="https://x.com/Goosaphone/status/1957174117926383926?s=20"><button class="btn tertiary">Rescuing Goosaphone's Original Toys ‘R’ Us Mew</button></a></li>
-    </ul>
-  </section>
-  <a class="banner" href="https://youtu.be/qxwS4Gwowfk?si=RsKunNP8ddaaWvF3"><img src="assets/bannerad.png" alt="Banner advertising 'Rising Stars Week' event."></a>
-  <footer><!--TODO: Add footer contents--></footer>
+  <footer>
+    <!--TODO: Add footer contents-->
+    <img class="footer-logo" src="assets/logos/PokemonRescue_Logo_Color+White.svg" alt="Pokémon Rescue">
+    <h3 class="rex-text">Professor Rex</h3>
+    <div class="socials">
+      <a href=""><img src="assets/ic/youtube.png" alt="YouTube"></a>
+      <a href=""><img src="assets/ic/twitch.png" alt="Twitch"></a>
+      <a href=""><img src="assets/ic/twitter.png" alt="Twitter"></a>
+    </div>
+    <p class="disclaimer">Pokémon Rescue is a fan-run project and is not affiliated with, endorsed, sponsored, or specifically approved by Nintendo, Game Freak, Creatures Inc., The Pokémon Company, The Pokémon Company International, or Play! Pokémon. Pokémon and Pokémon character names are trademarks of Nintendo, Game Freak, and Creatures Inc. All game titles, logos, and images referenced on this site are the property of their respective owners and are used here for identification and informational purposes only.</p>
+  </footer>
+  <!-- <a class="banner" href="https://youtu.be/qxwS4Gwowfk?si=RsKunNP8ddaaWvF3"><img src="assets/bannerad.png" alt="Banner advertising 'Rising Stars Week' event."></a> -->
 </body>
 
 </html>
