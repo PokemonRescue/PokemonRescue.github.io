@@ -1,0 +1,20 @@
+name: Update events
+on:
+  schedule:
+    - cron: '3/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          EVENTS_URL: ${{ secrets.EVENTS_URL }}
+        run: |
+          curl -fsSL "$EVENTS_URL" -o events.json
+          jq -e 'type == "array"' events.json > /dev/null
+          git init -b events
+          git add events.json
+          git -c user.name=events-bot -c user.email=events-bot@users.noreply.github.com commit -m "Update events"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" events
