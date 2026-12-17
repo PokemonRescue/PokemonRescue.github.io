@@ -434,6 +434,10 @@ body {
 
         .biglogo {
             width: 275px;
+
+            @media screen and (max-width: 767px) {
+                width: 200px;
+            }
         }
 
         .blurb {
@@ -510,6 +514,7 @@ body {
             flex: 2;
             width: 100%;
             font-family: var(--body-font);
+            border-bottom: 1px solid var(--mid-fg);
         }
 
         .event-day, .no-events {
