@@ -485,6 +485,12 @@ body {
             width: 100%;
         }
 
+        iframe.grid-image {
+            aspect-ratio: 16 / 9;
+            border: none;
+            border-radius: 16px;
+        }
+
         @media screen and (min-width: 960px) {
             .grid-image,
             .grid-text {
