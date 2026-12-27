@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="https://use.typekit.net/lrv2mdn.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/skeleton.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/classic/theme.css">
 
   <meta name="description" content="Pokémon Bank closes February 25th, 2027. Get help from volunteers to move your Pokémon from older games to Pokémon HOME.">
   <meta property="og:type" content="website">
@@ -104,12 +105,14 @@
       <div class="content">
         <h2>Upcoming Events</h2>
         <p>Our Rescue Volunteers are searching for every opportunity to rescue as many Pokémon as possible, and that includes local conventions, tournaments, and organized meetups.</p>
-        <p>Attending one of these events?</p>
       </div>
       <a href="https://forms.gle/ZgWzkz7JCnjcrqvp8" target="_blank" class="btn primary">Schedule a Rescue</a>
     </div>
     <div id="calendar">
     </div>
+    <dialog id="event-details" closedby="any">
+      <form method="dialog"><button aria-label="Close">&times;</button></form>
+    </dialog>
   </section>
 
   <section class="cta-band content-section">
@@ -143,6 +146,7 @@
 
   <script src="js/index.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/all/global.js" integrity="sha384-IAEKjDeCK3/9HPhmjC1YvDDk9EbeC1lVeUjvYs7Md/CFdLy4LwZms9CdSW/O6Fnn" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/classic/global.js" integrity="sha384-aI9hlRxtPVjNaA6t2yaWlOugfU/NG08pEzMRAHoz0B8Y83dGcynbqRp1Baw8YIiR" crossorigin="anonymous" defer></script>
   <script src="js/calendar.js" defer></script>
 </body>
 

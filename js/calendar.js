@@ -34,48 +34,45 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC'
 });
 
-function showOnce(event) {
-  const today = new Date().toLocaleDateString('en-CA');
+function addDates(event) {
   const lastDay = new Date(event.end);
   lastDay.setUTCDate(lastDay.getUTCDate() - 1);
-  const ongoing = event.start < today && event.end > today;
-  return {
-    ...event,
-    start: ongoing ? today : event.start,
-    end: null,
-    dates: dateFormat.formatRange(new Date(event.start), lastDay)
-  };
+  return { ...event, dates: dateFormat.formatRange(new Date(event.start), lastDay) };
 }
 
-new FullCalendar.Calendar(document.getElementById('calendar'), {
+function showDetails({ event }) {
+  const { dates, location, description } = event.extendedProps;
+  const when = document.createElement('div');
+  const name = document.createElement('h3');
+  const place = document.createElement('p');
+  const info = document.createElement('p');
+  when.textContent = dates;
+  name.textContent = event.title;
+  place.textContent = location;
+  info.className = 'event-description';
+  addDescription(info, description || '');
+  const buttons = [...info.querySelectorAll('a')];
+  buttons.forEach((button) => button.remove());
+  while (info.lastChild?.nodeName === 'BR') info.lastChild.remove();
+  const dialog = document.getElementById('event-details');
+  dialog.replaceChildren(dialog.querySelector('form'), ...[when, name, place, info, ...buttons].filter((node) => node.textContent.trim()));
+  dialog.showModal();
+}
+
+const phone = matchMedia('(max-width: 767px)');
+const getView = () => phone.matches ? 'listMonth' : 'dayGridMonth';
+
+const calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
   events: 'https://raw.githubusercontent.com/PokemonRescue/PokemonRescue.github.io/events/events.json',
-  eventDataTransform: showOnce,
-  initialView: 'list',
-  duration: { months: 6 },
-  dateAlignment: 'day',
-  headerToolbar: false,
+  eventDataTransform: addDates,
+  initialView: getView(),
+  validRange: { start: new Date().toLocaleDateString('en-CA').slice(0, 7) + '-01', end: '2027-03-01' },
+  headerToolbar: { left: 'prev', center: 'title', right: 'next' },
   height: 'auto',
   displayEventTime: false,
-  listDayFormat: false,
-  listDayAltFormat: false,
-  listItemEventClass: 'event-day',
-  noEventsContent: {
-    html: '<div class="no-events"><h3>Stay Tuned</h3><p>There are no events scheduled just yet, but we are always looking for more places to help players bring their Pokémon home!</p></div>'
-  },
-  eventContent: function ({ event }) {
-    const { dates, location, description } = event.extendedProps;
-    const when = document.createElement('div');
-    const name = document.createElement('h3');
-    const place = document.createElement('p');
-    const info = document.createElement('p');
-    when.textContent = dates;
-    name.textContent = event.title;
-    place.textContent = location;
-    info.className = 'event-description';
-    addDescription(info, description || '');
-    const buttons = [...info.querySelectorAll('a')];
-    buttons.forEach((button) => button.remove());
-    while (info.lastChild?.nodeName === 'BR') info.lastChild.remove();
-    return { domNodes: [when, name, place, info, ...buttons].filter((node) => node.textContent.trim()) };
-  }
-}).render();
+  eventInteractive: true,
+  eventClick: showDetails
+});
+
+calendar.render();
+phone.addEventListener('change', () => calendar.changeView(getView()));
